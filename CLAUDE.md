@@ -44,3 +44,11 @@ exists), `GLADOS_PASSWORD_HASH` + `GLADOS_SESSION_SECRET` (written by Setup →
 Security, never hand-set),
 `BRAIN_PROVIDER` / `GBRAIN_BIN` / `GBRAIN_STORE` (brain), plus connector keys
 listed in `.env.example`.
+
+## Worktrees and pull requests
+
+- New worktrees go inside this repo, in `.claude/worktrees/<name>`, never in a folder beside it.
+- When a pull request is merged or closed, remove its worktree in the same step with
+  `git worktree remove` (never `--force`). Leave a worktree with uncommitted files alone
+  and tell the operator.
+- No pull request stays open without an owner.
