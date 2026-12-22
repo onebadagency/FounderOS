@@ -1,6 +1,6 @@
 # FounderOS (on GladOS): project notes for coding agents
 
-Read this first. Same rules apply to any agent (see AGENTS.md).
+@AGENTS.md
 
 ## What this is
 A Next.js 14 (app router) + SQLite personal operating system. One database
@@ -19,30 +19,23 @@ FounderOS v3 is the GladOS codebase plus two things of its own:
   start. Demo rows never go into `data/`.
 
 ## Project board
-`docs/PROJECTS.md` is the live board of what is being built here, its
-state, and what each step is waiting on. Read it at the start of every
-session, right after this file. Update it before the session ends whenever
-a step changes state, a blocker clears, or a new project starts. Absolute
-dates only. Its `## Checklist` section is rendered under the terminal input by
-the status line: keep it in sync with the tables (tick items when done, add
-new ones, `!` prefix = waiting on the operator). Multi-step projects have a folder
-under `docs/projects/<name>/` with `TASKS.md`; when the operator picks a project,
-read its folder first and brief them from it. Shipped projects move to
-`docs/projects/_done/`, never deleted.
+This repo has no `docs/PROJECTS.md` and no `docs/projects/`; code comments cite
+specs there that were never committed, so do not search for them. If the operator
+starts a board in `docs/PROJECTS.md`:
+- Read it at the start of a session. Update it before the session ends when a
+  step changes state, a blocker clears or a project starts. Absolute dates only.
+- Keep its `## Checklist` section in sync with the tables; the status line shows
+  it (tick items when done, `!` prefix = waiting on the operator).
+- Multi-step projects have `docs/projects/<name>/TASKS.md`: read that folder and
+  brief the operator from it when they pick the project. Shipped projects move to
+  `docs/projects/_done/`, never deleted.
 
 ## House rules
-- **Honest or absent.** No placeholder metrics, fake "connected" states, or
-  demo text dressed as real data. An unconfigured integration shows a
-  *Not configured* badge and a *Set up* link (`SetupLink` / `setupHrefFor`;
-  `tests/setup-links.test.ts` enforces it).
-- **Never commit secrets.** Only `.env.example` is tracked. Keys are read
-  through `lib/creds.ts`.
 - **No emojis in UI.** Inline stroke icons only.
 - **Every colour is a token** in `app/globals.css`; no raw hex in components.
 - Keep the seed structural (`lib/seed.ts` seeds departments only): real data
   (`data/`) starts blank. Demo content belongs in `lib/demo/` and only ever
   reaches `demo-data/`.
-- Run `npm test` and `npm run typecheck` before claiming a change works.
 
 ## Env
 `GLADOS_DEFAULT_MODE` (`demo` unless set to `real`: what a fresh clone opens
@@ -51,3 +44,11 @@ exists), `GLADOS_PASSWORD_HASH` + `GLADOS_SESSION_SECRET` (written by Setup →
 Security, never hand-set),
 `BRAIN_PROVIDER` / `GBRAIN_BIN` / `GBRAIN_STORE` (brain), plus connector keys
 listed in `.env.example`.
+
+## Worktrees and pull requests
+
+- New worktrees go inside this repo, in `.claude/worktrees/<name>`, never in a folder beside it.
+- When a pull request is merged or closed, remove its worktree in the same step with
+  `git worktree remove` (never `--force`). Leave a worktree with uncommitted files alone
+  and tell the operator.
+- No pull request stays open without an owner.
